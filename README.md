@@ -173,6 +173,12 @@ Bu ayrım önemli: artifact sistemi viewport meta etiketini kendisi ekliyor. Ayn
 dosya Pages'e konunca viewport eksik kalıyor ve **mobil tarayıcı sayfayı 980px
 genişlikte varsayıp masaüstü düzenini küçültüyor**. `panel_yap.py` bu farkı kapatır.
 
+Tailwind CSS de bu adımda derlenir: `panel_yap.py` Node varsa `npx tailwindcss`
+ile şablondaki sınıfları derleyip küçültülmüş CSS'i sayfaya gömer (~20 KB).
+Böylece `cdn.tailwindcss.com` script'i (~400 KB, tarayıcıda derleme, konsolda
+"production'da kullanma" uyarısı) yayındaki sayfaya girmez. Node yoksa CDN
+olduğu gibi kalır, sayfa yine çalışır.
+
 ## Veri kaynağı ve sorumluluk
 
 Tüm veriler **Meta Reklam Kütüphanesi API'sinden** (`ads_archive`) alınmıştır.

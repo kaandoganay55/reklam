@@ -17,7 +17,10 @@ import datetime
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SABLON = os.path.join(HERE, "panel.html")
@@ -55,6 +58,41 @@ KAFA = """<!doctype html>
 """
 
 
+TW_SURUM = "3.4.16"
+TW_CDN = '<script src="https://cdn.tailwindcss.com/{}"></script>'.format(TW_SURUM)
+TW_AYAR = re.compile(r"<script>\s*tailwind\.config\s*=\s*(\{.*?\});\s*</script>", re.S)
+
+
+def tailwind_derle(sablon: str):
+    """Şablondaki Tailwind sınıflarını Tailwind CLI ile derleyip küçültülmüş CSS döner.
+
+    CDN sürümü (cdn.tailwindcss.com) CSS'i her açılışta tarayıcıda üretir: ~400 KB
+    script, ilk boyamada stilsiz an ve konsolda "production'da kullanma" uyarısı.
+    Node yoksa ya da derleme patlarsa None döner; o zaman CDN olduğu gibi kalır.
+    """
+    m = TW_AYAR.search(sablon)
+    npx = shutil.which("npx")
+    if not m or not npx:
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        ayar = os.path.join(tmp, "tailwind.config.cjs")
+        giris = os.path.join(tmp, "giris.css")
+        cikis = os.path.join(tmp, "cikis.css")
+        with open(ayar, "w", encoding="utf-8") as fh:
+            fh.write("module.exports = Object.assign({}, {{content: [{}]}});\n"
+                     .format(m.group(1), json.dumps(SABLON)))
+        with open(giris, "w", encoding="utf-8") as fh:
+            fh.write("@tailwind base;\n@tailwind components;\n@tailwind utilities;\n")
+        try:
+            subprocess.run([npx, "--yes", "tailwindcss@" + TW_SURUM, "-c", ayar,
+                            "-i", giris, "-o", cikis, "--minify"],
+                           check=True, capture_output=True, timeout=300)
+            return open(cikis, encoding="utf-8").read()
+        except (subprocess.SubprocessError, OSError) as e:
+            print("Tailwind derlenemedi, CDN kullanılacak: {}".format(e), file=sys.stderr)
+            return None
+
+
 def parcala(sablon: str):
     """Şablonu head'e ve gövdeye ayırır (ilk sayfa kabından itibaren gövde)."""
     i = sablon.index('<div class="min-h-screen')
@@ -81,6 +119,11 @@ def main() -> int:
     damga = datetime.datetime.now().strftime("%d.%m.%Y %H:%M")
     dolu = dolu.replace("__BUILD__", damga)
 
+    css = tailwind_derle(sablon)
+    if css:
+        dolu = dolu.replace(TW_CDN, "", 1)
+        dolu = TW_AYAR.sub(lambda _: "<style>" + css + "</style>", dolu, count=1)
+
     kafa_ic, govde = parcala(dolu)
 
     with open(os.path.join(HERE, "panel-artifact.html"), "w", encoding="utf-8") as fh:
@@ -92,7 +135,8 @@ def main() -> int:
         fh.write(tam)
 
     mb = len(tam.encode()) / 1024 / 1024
-    print("index.html         : {:.2f} MB  (viewport ✓, doctype ✓)".format(mb))
+    print("index.html         : {:.2f} MB  (viewport ✓, doctype ✓, tailwind: {})".format(
+        mb, "derlendi, {:.0f} KB".format(len(css) / 1024) if css else "CDN"))
     print("panel-artifact.html: {:.2f} MB".format(len(dolu.encode()) / 1024 / 1024))
     print("içerik             : {} sayfa · {} reklam · {} görsel".format(
         len(veri["sayfalar"]), len(veri["reklamlar"]), veri.get("gorselli", 0)))
