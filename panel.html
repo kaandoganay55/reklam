@@ -275,11 +275,11 @@ tailwind.config = {
     </div>
     <div id="tbodyMobil" class="sm:hidden flex flex-col gap-2.5"></div>
     <div class="hidden sm:block overflow-x-auto">
-      <table class="w-full min-w-[820px] border-collapse text-[14px]">
-        <thead><tr class="[&>th]:text-left [&>th]:text-[13px] [&>th]:font-semibold [&>th]:text-faint dark:[&>th]:text-faintd [&>th]:pb-2 [&>th]:pr-3 [&>th]:whitespace-nowrap [&>th]:border-b [&>th]:border-rulex dark:[&>th]:border-rulexd">
+      <table class="w-full min-w-[900px] border-collapse text-[15.5px] leading-relaxed">
+        <thead><tr class="[&>th]:text-left [&>th]:text-[14px] [&>th]:font-semibold [&>th]:text-muted dark:[&>th]:text-mutedd [&>th]:pb-2.5 [&>th]:pr-4 [&>th]:whitespace-nowrap [&>th]:border-b [&>th]:border-rulex dark:[&>th]:border-rulexd">
           <th>Sayfa</th><th>Reklam metni</th><th>Finansman beyanı</th>
           <th>Başlangıç</th><th>Durum</th>
-          <th class="!text-right">Harcama (₺)</th><th class="!text-right">Gösterim</th><th>Platform</th>
+          <th class="!text-right">Harcama (₺)</th><th class="!text-right !pr-6">Gösterim</th><th>Platform</th>
         </tr></thead>
         <tbody id="tbody"></tbody>
       </table>
@@ -324,7 +324,7 @@ const CLS = {
   onay:"shrink-0 whitespace-nowrap font-sans text-[14px] px-3.5 py-2 sm:py-1.5 rounded-md cursor-pointer transition-colors border bg-surface dark:bg-surfaced border-rulex dark:border-rulexd text-muted dark:text-mutedd hover:text-ink dark:hover:text-inkd focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
   onayOn:"!bg-ink dark:!bg-inkd !text-surface dark:!text-surfaced !border-ink dark:!border-inkd",
   datein:"w-full sm:w-auto min-w-0 font-mono text-[15px] rounded-md px-3 py-2 bg-ground dark:bg-groundd border border-rulex dark:border-rulexd text-ink dark:text-inkd cursor-pointer hover:border-accent dark:hover:border-accentd transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
-  td:"py-3 pr-4 align-top border-b border-rule dark:border-ruled",
+  td:"py-3.5 pr-4 align-top border-b border-rule dark:border-ruled",
   notehead:"m-0 mb-1 flex items-center gap-1.5 text-[13px] font-semibold text-faint dark:text-faintd",
   notebody:"m-0 text-[14px] text-muted dark:text-mutedd max-w-[65ch] leading-relaxed",
   ncode:"font-mono text-[13px] rounded px-1 py-px bg-sunken dark:bg-sunkend text-ink dark:text-inkd",
@@ -1054,8 +1054,8 @@ function tablo(rows){
   const c = P();
   const secili = rows.filter(r => state.durum === "Hepsi" ||
     (state.durum === "Yayında") === halaYayinda(r));
-  const num = CLS.td + " text-right font-mono tabnum !pr-0";
-  const dim = CLS.td + " text-muted dark:text-mutedd max-w-[520px]";
+  const num = CLS.td + " text-right font-mono tabnum whitespace-nowrap";
+  const dim = CLS.td + " text-ink/85 dark:text-inkd/85 max-w-[560px]";
   document.getElementById("tbody").innerHTML = secili.slice(0, LIMIT).map(r => {
     const h = r.hl == null ? "—" : (r.hu == null ? fmt(r.hl)+"+" : fmt(r.hl)+"–"+fmt(r.hu));
     const g = r.gl == null ? "—" : (r.gu == null ? fmt(r.gl)+"+" : fmt(r.gl)+"–"+fmt(r.gu));
@@ -1065,13 +1065,13 @@ function tablo(rows){
         '<i class="block w-2 h-2 rounded-full shrink-0" style="background:'+renk(r.s)+'"></i>' +
         kacis(D.sayfalar[r.s])) + '</td>' +
       '<td class="'+dim+'">' + (r.t || "—") + '</td><td class="'+dim+'">' + (r.f || "—") + '</td>' +
-      '<td class="'+CLS.td+' font-mono text-[12px] text-faint dark:text-faintd whitespace-nowrap">' +
+      '<td class="'+CLS.td+' font-mono text-[14.5px] text-muted dark:text-mutedd whitespace-nowrap">' +
         trTarih(r.b) + '</td>' +
-      '<td class="'+CLS.td+'"><span class="inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap" style="color:'+(on ? c.live : c.faint)+'">' +
+      '<td class="'+CLS.td+'"><span class="inline-flex items-center gap-1.5 text-[14.5px] whitespace-nowrap" style="color:'+(on ? c.live : c.faint)+'">' +
         '<i class="block w-1.5 h-1.5 rounded-full shrink-0" style="background:currentColor"></i>' +
         (on ? "Yayında" : "Bitti " + trTarih(r.e)) + '</span></td>' +
-      '<td class="'+num+'">'+h+'</td><td class="'+num+'">'+g+'</td>' +
-      '<td class="'+CLS.td+' font-mono text-[12px] text-faint dark:text-faintd">' +
+      '<td class="'+num+'">'+h+'</td><td class="'+num+' !pr-6">'+g+'</td>' +
+      '<td class="'+CLS.td+' font-mono text-[14px] text-muted dark:text-mutedd whitespace-nowrap">' +
         r.p.map(p => p.slice(0,2).toUpperCase()).join(" · ") + '</td></tr>';
   }).join("") ||
   '<tr><td colspan="8" class="py-6 text-center text-muted dark:text-mutedd">Bu aralıkta reklam yok.</td></tr>';
@@ -1085,16 +1085,16 @@ function tablo(rows){
       'target="_blank" rel="noopener noreferrer" ' +
       'class="block rounded-lg border border-rule dark:border-ruled bg-ground dark:bg-groundd px-3 py-2.5">' +
       '<div class="flex items-center justify-between gap-2 mb-1.5">' +
-        '<span class="flex items-center gap-1.5 min-w-0 font-medium text-[14px]">' +
+        '<span class="flex items-center gap-1.5 min-w-0 font-semibold text-[15.5px]">' +
           '<i class="block w-2 h-2 rounded-full shrink-0" style="background:'+renk(r.s)+'"></i>' +
           '<span class="truncate">'+D.sayfalar[r.s]+'</span></span>' +
-        '<span class="inline-flex items-center gap-1 text-[12px] whitespace-nowrap shrink-0" ' +
+        '<span class="inline-flex items-center gap-1 text-[13.5px] whitespace-nowrap shrink-0" ' +
           'style="color:'+(on ? c.live : c.faint)+'">' +
           '<i class="block w-1.5 h-1.5 rounded-full" style="background:currentColor"></i>' +
           (on ? "Yayında" : "Bitmiş") + '</span></div>' +
-      '<p class="m-0 mb-2 text-[13.5px] leading-snug text-muted dark:text-mutedd line-clamp-3">' +
+      '<p class="m-0 mb-2 text-[15px] leading-relaxed text-ink/85 dark:text-inkd/85 line-clamp-3">' +
         (r.t || "—") + '</p>' +
-      '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] text-faint dark:text-faintd">' +
+      '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[13.5px] text-muted dark:text-mutedd">' +
         '<span>'+trTarih(r.b)+'</span>' +
         '<span class="tabnum">'+hh+' ₺</span>' +
         '<span class="tabnum">'+gg+' gösterim</span>' +
