@@ -1,7 +1,7 @@
 <title>Reklam Kütüphanesi Paneli</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
 <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -10,8 +10,8 @@ tailwind.config = {
   darkMode: "class",
   theme: { extend: {
     fontFamily: {
-      sans: ['"IBM Plex Sans"', "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-      mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+      sans: ['"Inter"', "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+      mono: ['"Inter"', "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
     },
     colors: {
       ground:"#f6f6f3", groundd:"#121312", surface:"#ffffff", surfaced:"#1a1a19",
@@ -26,7 +26,15 @@ tailwind.config = {
 };
 </script>
 <style>
-  .tabnum{font-variant-numeric:tabular-nums}
+  .tabnum,.font-mono,.apexcharts-text,.apexcharts-tooltip{font-variant-numeric:tabular-nums}
+  body{font-feature-settings:"cv11","ss01"}
+  .yatay{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #detay{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0}
+  #detay::backdrop{background:rgba(10,10,10,.5)}
+  html:has(#detay[open]){overflow:hidden}
+  @media (min-width:640px){#detay{width:min(980px,calc(100% - 48px));height:auto;max-height:calc(100dvh - 48px);margin:auto}}
+  .tikla .apexcharts-bar-area{cursor:pointer}
+  .yatay::-webkit-scrollbar{display:none}
   .line-clamp-3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   /* Çift kollu tarih kaydırıcısı: iki range girdisi üst üste, sadece kollar tıklanabilir */
   .kaydirici{position:relative;height:30px}
@@ -35,12 +43,12 @@ tailwind.config = {
     -webkit-appearance:none;appearance:none;background:transparent;pointer-events:none}
   .kaydirici input[type=range]:focus{outline:none}
   .kaydirici input[type=range]::-webkit-slider-thumb{
-    -webkit-appearance:none;pointer-events:auto;width:18px;height:18px;border-radius:50%;
+    -webkit-appearance:none;pointer-events:auto;width:22px;height:22px;border-radius:50%;
     background:var(--kd-thumb);border:2px solid var(--kd-ring);cursor:grab;
     box-shadow:0 1px 3px rgba(0,0,0,.35)}
   .kaydirici input[type=range]::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.1)}
   .kaydirici input[type=range]::-moz-range-thumb{
-    pointer-events:auto;width:18px;height:18px;border-radius:50%;
+    pointer-events:auto;width:22px;height:22px;border-radius:50%;
     background:var(--kd-thumb);border:2px solid var(--kd-ring);cursor:grab}
   .kaydirici input[type=range]:focus-visible::-webkit-slider-thumb{
     outline:2px solid var(--kd-thumb);outline-offset:2px}
@@ -50,9 +58,9 @@ tailwind.config = {
     background:var(--kd-thumb)}
   .apexcharts-tooltip{background:var(--tt-bg)!important;border:1px solid var(--tt-br)!important;
     box-shadow:0 6px 20px rgba(0,0,0,.14)!important;border-radius:6px!important;
-    font-family:"IBM Plex Sans",sans-serif!important}
+    font-family:"Inter",sans-serif!important}
   .apexcharts-tooltip-title{background:var(--tt-hd)!important;border-bottom:1px solid var(--tt-br)!important;
-    font-family:"IBM Plex Mono",monospace!important;font-size:11px!important;color:var(--tt-mu)!important}
+    font-family:"Inter",sans-serif!important;font-size:12.5px!important;color:var(--tt-mu)!important}
   .apexcharts-tooltip-series-group{color:var(--tt-fg)!important}
   .apexcharts-xaxistooltip,.apexcharts-yaxistooltip{display:none!important}
   input[type=date]{color-scheme:light}
@@ -60,62 +68,68 @@ tailwind.config = {
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
-<div class="min-h-screen bg-ground dark:bg-groundd text-ink dark:text-inkd font-sans text-sm antialiased">
-<div class="mx-auto max-w-[1200px] px-3.5 sm:px-6 pt-5 sm:pt-7 pb-12 sm:pb-14 flex flex-col gap-4 sm:gap-5">
+<div class="min-h-screen bg-ground dark:bg-groundd text-ink dark:text-inkd font-sans text-[17px] sm:text-base leading-relaxed antialiased">
+<div class="w-full px-3 sm:px-6 lg:px-10 2xl:px-14 pt-5 sm:pt-8 pb-12 sm:pb-16 flex flex-col gap-4 sm:gap-6">
 
   <header class="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-3 pb-3.5 border-b-2 border-ink dark:border-inkd">
     <div>
-      <span class="block mb-1 font-mono text-[10.5px] font-medium uppercase tracking-label text-faint dark:text-faintd">graph.facebook.com / ads_archive</span>
-      <h1 class="m-0 flex items-center gap-2 sm:gap-2.5 text-[19px] sm:text-2xl font-bold tracking-tight text-balance">
+      <span class="block mb-1 text-[13px] font-medium text-faint dark:text-faintd">graph.facebook.com / ads_archive</span>
+      <h1 class="m-0 flex items-center gap-2 sm:gap-2.5 text-[22px] sm:text-[28px] font-bold tracking-tight text-balance">
         <i data-lucide="megaphone" class="w-5 h-5 sm:w-6 sm:h-6 text-accent dark:text-accentd shrink-0"></i>
         Reklam Kütüphanesi Paneli
       </h1>
     </div>
     <div class="flex flex-wrap items-center gap-2.5">
-      <span id="stamp" class="hidden sm:inline font-mono text-[12px] text-muted dark:text-mutedd"></span>
-      <span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider rounded px-2 py-1 text-accent dark:text-accentd bg-accsoft dark:bg-accsoftd border border-accent dark:border-accentd">
+      <span id="stamp" class="hidden sm:inline font-mono text-[13.5px] text-muted dark:text-mutedd"></span>
+      <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold rounded px-2 py-1 text-accent dark:text-accentd bg-accsoft dark:bg-accsoftd border border-accent dark:border-accentd">
         <i data-lucide="database" class="w-3 h-3"></i>Canlı veri
       </span>
       <button type="button" id="temaDugme" title="Tema" aria-label="Tema değiştir"></button>
     </div>
   </header>
 
-  <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-5 py-3.5 sm:py-4 flex flex-col gap-3"
+  <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-6 py-3.5 sm:py-4 flex flex-col gap-3"
            aria-label="Filtreler">
     <div class="flex flex-col gap-3 pb-3 border-b border-rule dark:border-ruled">
       <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-label text-faint dark:text-faintd">
+        <span class="inline-flex items-center gap-1.5 text-[13px] font-medium text-faint dark:text-faintd">
           <i data-lucide="calendar-range" class="w-3 h-3"></i>Tarih aralığı
         </span>
-        <span id="aralikbilgi" class="font-mono text-[11.5px] text-muted dark:text-mutedd"></span>
+        <span id="aralikbilgi" class="font-mono text-[13px] text-muted dark:text-mutedd"></span>
       </div>
-      <div id="aralikBaslik" class="text-[17px] sm:text-[19px] font-semibold tracking-tight"></div>
-      <div id="onayar" class="flex flex-wrap gap-2"></div>
-      <div class="flex flex-wrap items-center gap-2">
-        <label class="inline-flex items-center gap-2 text-[12px] text-muted dark:text-mutedd">
-          <span class="font-mono text-[10.5px] uppercase tracking-label text-faint dark:text-faintd">Başlangıç</span>
+      <div id="aralikBaslik" class="text-[19px] sm:text-[22px] font-semibold tracking-tight"></div>
+      <div id="onayar" class="flex gap-2 overflow-x-auto yatay -mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible"></div>
+      <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+        <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0 text-[13.5px] text-muted dark:text-mutedd">
+          <span class="text-[13px] font-medium text-faint dark:text-faintd">Başlangıç</span>
           <input type="date" id="d1" class="datein">
         </label>
-        <label class="inline-flex items-center gap-2 text-[12px] text-muted dark:text-mutedd">
-          <span class="font-mono text-[10.5px] uppercase tracking-label text-faint dark:text-faintd">Bitiş</span>
+        <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0 text-[13.5px] text-muted dark:text-mutedd">
+          <span class="text-[13px] font-medium text-faint dark:text-faintd">Bitiş</span>
           <input type="date" id="d2" class="datein">
         </label>
       </div>
     </div>
-    <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-      <span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-label text-faint dark:text-faintd">
+    <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-3 gap-y-2">
+      <span class="inline-flex items-center gap-1.5 text-[13px] font-medium text-faint dark:text-faintd">
         <i data-lucide="users" class="w-3 h-3"></i>Grup
       </span>
-      <div id="kategoriler" class="flex flex-wrap gap-1.5"></div>
+      <div id="kategoriler" class="flex gap-1.5 overflow-x-auto yatay -mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible"></div>
     </div>
     <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
       <button type="button" id="cipAc" aria-expanded="true" aria-controls="cipKutu"></button>
+      <label class="relative inline-flex items-center">
+        <span class="sr-only">Kişi kartını aç</span>
+        <i data-lucide="id-card" class="absolute left-3 w-4 h-4 pointer-events-none text-faint dark:text-faintd"></i>
+        <select id="kisiSec" class="appearance-none font-sans text-[14px] pl-9 pr-9 py-2 sm:py-1.5 rounded-md cursor-pointer border bg-surface dark:bg-surfaced border-rulex dark:border-rulexd text-ink dark:text-inkd hover:border-accent dark:hover:border-accentd transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"></select>
+        <i data-lucide="chevron-down" class="absolute right-3 w-4 h-4 pointer-events-none text-faint dark:text-faintd"></i>
+      </label>
     </div>
     <div id="cipKutu" class="flex flex-col gap-2">
       <div id="filters" class="flex flex-wrap gap-2"></div>
-      <div id="bosSayfalar" class="text-[11.5px] text-muted dark:text-mutedd"></div>
+      <div id="bosSayfalar" class="text-[13px] text-muted dark:text-mutedd"></div>
     </div>
-    <p class="m-0 text-[12px] text-muted dark:text-mutedd">
+    <p class="m-0 text-[13.5px] text-muted dark:text-mutedd">
       Aralıkta <b class="font-semibold text-ink dark:text-inkd">yayında olan</b> reklamlar sayılır —
       bir reklam aralıktan önce başlamış olsa da o tarihlerde hâlâ dönüyorsa dahildir.
     </p>
@@ -124,11 +138,22 @@ tailwind.config = {
   <section id="tiles" aria-label="Özet"
     class="grid grid-cols-2 xl:grid-cols-4 rounded-lg overflow-hidden bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm"></section>
 
-  <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3 sm:px-5 pt-4 pb-2">
-    <h2 class="m-0 flex items-center gap-2 text-sm font-semibold tracking-tight">
+  <section aria-labelledby="kisilerBaslik" class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-6 pt-5 pb-5 flex flex-col gap-3.5">
+    <div>
+      <h2 id="kisilerBaslik" class="m-0 flex items-center gap-2 text-base sm:text-[17px] font-semibold tracking-tight">
+        <i data-lucide="id-card" class="w-4 h-4 text-faint dark:text-faintd"></i>Kişiler
+      </h2>
+      <p id="kisilerNot" class="mt-0.5 mb-0 text-[13.5px] text-muted dark:text-mutedd"></p>
+    </div>
+    <div id="kisiler" class="grid gap-2.5 sm:gap-3 grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"></div>
+    <button type="button" id="kisiDaha" class="hidden"></button>
+  </section>
+
+  <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-6 pt-5 pb-3">
+    <h2 class="m-0 flex items-center gap-2 text-base sm:text-[17px] font-semibold tracking-tight">
       <i data-lucide="activity" class="w-4 h-4 text-faint dark:text-faintd"></i>Sayfa sayfa yayın seyri
     </h2>
-    <p id="cizgiNot" class="mt-0.5 mb-0 text-[12px] text-muted dark:text-mutedd"></p>
+    <p id="cizgiNot" class="mt-0.5 mb-0 text-[13.5px] text-muted dark:text-mutedd"></p>
     <div id="c-line" class="-ml-2 mt-1"></div>
     <div class="mt-1 mb-3 px-1">
       <div class="kaydirici" id="kaydirici">
@@ -136,7 +161,7 @@ tailwind.config = {
         <input type="range" id="kd1" aria-label="Başlangıç tarihi">
         <input type="range" id="kd2" aria-label="Bitiş tarihi">
       </div>
-      <div class="flex items-center justify-between gap-2 font-mono text-[10.5px] text-faint dark:text-faintd -mt-0.5">
+      <div class="flex items-center justify-between gap-2 font-mono text-[12px] text-faint dark:text-faintd -mt-0.5">
         <span id="kdSol"></span>
         <span id="kdOrta" class="text-muted dark:text-mutedd"></span>
         <span id="kdSag"></span>
@@ -150,96 +175,96 @@ tailwind.config = {
     </div>
   </section>
 
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-    <section class="lg:col-span-2 rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3 sm:px-5 pt-4 pb-2">
-      <h2 class="m-0 flex items-center gap-2 text-sm font-semibold tracking-tight">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+    <section class="lg:col-span-2 rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-6 pt-5 pb-3">
+      <h2 class="m-0 flex items-center gap-2 text-base sm:text-[17px] font-semibold tracking-tight">
         <i data-lucide="wallet" class="w-4 h-4 text-faint dark:text-faintd"></i>Tahmini harcama
       </h2>
-      <p class="mt-0.5 mb-0 text-[12px] text-muted dark:text-mutedd">API harcamayı aralık verir; bu, alt ve üst sınırın orta noktasıdır.</p>
-      <div id="c-spend" class="-ml-1"></div>
+      <p class="mt-0.5 mb-0 text-[13.5px] text-muted dark:text-mutedd">API harcamayı aralık verir; bu, alt ve üst sınırın orta noktasıdır. Bir çubuğa tıkla, kişi kartı açılsın.</p>
+      <div id="c-spend" class="tikla -ml-1"></div>
     </section>
-    <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3 sm:px-5 pt-4 pb-2">
-      <h2 class="m-0 flex items-center gap-2 text-sm font-semibold tracking-tight">
+    <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-6 pt-5 pb-3">
+      <h2 class="m-0 flex items-center gap-2 text-base sm:text-[17px] font-semibold tracking-tight">
         <i data-lucide="layers" class="w-4 h-4 text-faint dark:text-faintd"></i>Platform dağılımı
       </h2>
-      <p class="mt-0.5 mb-0 text-[12px] text-muted dark:text-mutedd">Bir reklam birden çok platformda yayınlanabilir.</p>
+      <p class="mt-0.5 mb-0 text-[13.5px] text-muted dark:text-mutedd">Bir reklam birden çok platformda yayınlanabilir.</p>
       <div id="c-plat"></div>
     </section>
   </div>
 
-  <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3 sm:px-5 pt-4 pb-2">
-    <h2 class="m-0 flex items-center gap-2 text-sm font-semibold tracking-tight">
+  <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-6 pt-5 pb-3">
+    <h2 class="m-0 flex items-center gap-2 text-base sm:text-[17px] font-semibold tracking-tight">
       <i data-lucide="radio" class="w-4 h-4 text-faint dark:text-faintd"></i>Yayında / bitmiş reklam
     </h2>
-    <p class="mt-0.5 mb-0 text-[12px] text-muted dark:text-mutedd">Sayfanın kaç reklamı hâlâ dönüyor, kaçı kapandı.</p>
-    <div id="c-status" class="-ml-1"></div>
+    <p class="mt-0.5 mb-0 text-[13.5px] text-muted dark:text-mutedd">Sayfanın kaç reklamı hâlâ dönüyor, kaçı kapandı.</p>
+    <div id="c-status" class="tikla -ml-1"></div>
   </section>
 
   <section class="flex flex-col gap-3">
     <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <h2 class="m-0 flex items-center gap-2 text-sm font-semibold tracking-tight">
+      <h2 class="m-0 flex items-center gap-2 text-base sm:text-[17px] font-semibold tracking-tight">
         <i data-lucide="scale" class="w-4 h-4 text-faint dark:text-faintd"></i>Karşılaştırma
       </h2>
-      <p class="m-0 text-[12px] text-muted dark:text-mutedd">
+      <p class="m-0 text-[13.5px] text-muted dark:text-mutedd">
         Seçili tarih aralığındaki reklamlardan hesaplanır.
       </p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-      <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3 sm:px-5 pt-4 pb-2">
-        <h3 class="m-0 flex items-center gap-2 text-[13px] font-semibold tracking-tight">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+      <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-6 pt-5 pb-3">
+        <h3 class="m-0 flex items-center gap-2 text-[15px] font-semibold tracking-tight">
           <i data-lucide="eye" class="w-3.5 h-3.5 text-faint dark:text-faintd"></i>Toplam gösterim
         </h3>
-        <p class="mt-0.5 mb-0 text-[12px] text-muted dark:text-mutedd">
+        <p class="mt-0.5 mb-0 text-[13.5px] text-muted dark:text-mutedd">
           Reklam kaç kez ekranda göründü. <b class="font-semibold text-ink dark:text-inkd">Erişim değil</b> —
           kaç kişiye ulaştığını API Türkiye için vermiyor.
         </p>
-        <div id="c-gosterim" class="-ml-1"></div>
+        <div id="c-gosterim" class="tikla -ml-1"></div>
       </section>
-      <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3 sm:px-5 pt-4 pb-2">
-        <h3 class="m-0 flex items-center gap-2 text-[13px] font-semibold tracking-tight">
+      <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-6 pt-5 pb-3">
+        <h3 class="m-0 flex items-center gap-2 text-[15px] font-semibold tracking-tight">
           <i data-lucide="repeat" class="w-3.5 h-3.5 text-faint dark:text-faintd"></i>Frekans
         </h3>
-        <p class="mt-0.5 mb-0 text-[12px] text-muted dark:text-mutedd">
+        <p class="mt-0.5 mb-0 text-[13.5px] text-muted dark:text-mutedd">
           Reklam başına gösterim ÷ hedef kitle. Gerçek frekans <b class="font-semibold text-ink dark:text-inkd">en az</b>
           bu kadar: kitlenin tamamına ulaşılmadıysa daha yüksektir.
         </p>
-        <div id="c-frekans" class="-ml-1"></div>
+        <div id="c-frekans" class="tikla -ml-1"></div>
       </section>
-      <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3 sm:px-5 pt-4 pb-2">
-        <h3 class="m-0 flex items-center gap-2 text-[13px] font-semibold tracking-tight">
+      <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-6 pt-5 pb-3">
+        <h3 class="m-0 flex items-center gap-2 text-[15px] font-semibold tracking-tight">
           <i data-lucide="coins" class="w-3.5 h-3.5 text-faint dark:text-faintd"></i>Bin gösterim maliyeti
         </h3>
-        <p class="mt-0.5 mb-0 text-[12px] text-muted dark:text-mutedd">
+        <p class="mt-0.5 mb-0 text-[13.5px] text-muted dark:text-mutedd">
           Harcama ÷ gösterim × 1000. Düşük olan parasını daha verimli harcamış.
         </p>
-        <div id="c-bgbm" class="-ml-1"></div>
+        <div id="c-bgbm" class="tikla -ml-1"></div>
       </section>
     </div>
   </section>
 
-  <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-5 pt-4 pb-5">
+  <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-6 pt-4 pb-5">
     <div class="flex flex-wrap items-center justify-between gap-3.5 mb-3">
       <div>
-        <h2 class="m-0 flex items-center gap-2 text-sm font-semibold tracking-tight">
+        <h2 class="m-0 flex items-center gap-2 text-base sm:text-[17px] font-semibold tracking-tight">
           <i data-lucide="image" class="w-4 h-4 text-faint dark:text-faintd"></i>Reklam görselleri
         </h2>
-        <p id="galeriNot" class="mt-0.5 mb-0 text-[12px] text-muted dark:text-mutedd"></p>
+        <p id="galeriNot" class="mt-0.5 mb-0 text-[13.5px] text-muted dark:text-mutedd"></p>
       </div>
     </div>
     <div id="galeriFiltre" class="flex flex-wrap gap-1.5 mb-4"></div>
-    <div id="galeri" class="grid gap-3 sm:gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4"></div>
+    <div id="galeri" class="grid gap-3 sm:gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"></div>
     <div class="mt-4 flex justify-center">
       <button id="dahaFazla" type="button" class="hidden"></button>
     </div>
   </section>
 
-  <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-5 pt-4 pb-4">
+  <section class="rounded-lg bg-surface dark:bg-surfaced border border-rule dark:border-ruled shadow-sm px-3.5 sm:px-6 pt-4 pb-4">
     <div class="flex flex-wrap items-center justify-between gap-3.5 mb-3">
       <div>
-        <h2 class="m-0 flex items-center gap-2 text-sm font-semibold tracking-tight">
+        <h2 class="m-0 flex items-center gap-2 text-base sm:text-[17px] font-semibold tracking-tight">
           <i data-lucide="table-2" class="w-4 h-4 text-faint dark:text-faintd"></i>Reklam listesi
         </h2>
-        <p id="rowcount" class="mt-0.5 mb-0 text-[12px] text-muted dark:text-mutedd"></p>
+        <p id="rowcount" class="mt-0.5 mb-0 text-[13.5px] text-muted dark:text-mutedd"></p>
       </div>
       <div id="seg" role="group" aria-label="Durum filtresi"
         class="inline-flex rounded-md overflow-hidden border border-rulex dark:border-rulexd">
@@ -250,8 +275,8 @@ tailwind.config = {
     </div>
     <div id="tbodyMobil" class="sm:hidden flex flex-col gap-2.5"></div>
     <div class="hidden sm:block overflow-x-auto">
-      <table class="w-full min-w-[820px] border-collapse text-[12.5px]">
-        <thead><tr class="[&>th]:text-left [&>th]:font-mono [&>th]:text-[10.5px] [&>th]:font-medium [&>th]:uppercase [&>th]:tracking-[0.09em] [&>th]:text-faint dark:[&>th]:text-faintd [&>th]:pb-2 [&>th]:pr-3 [&>th]:whitespace-nowrap [&>th]:border-b [&>th]:border-rulex dark:[&>th]:border-rulexd">
+      <table class="w-full min-w-[820px] border-collapse text-[14px]">
+        <thead><tr class="[&>th]:text-left [&>th]:text-[13px] [&>th]:font-semibold [&>th]:text-faint dark:[&>th]:text-faintd [&>th]:pb-2 [&>th]:pr-3 [&>th]:whitespace-nowrap [&>th]:border-b [&>th]:border-rulex dark:[&>th]:border-rulexd">
           <th>Sayfa</th><th>Reklam metni</th><th>Finansman beyanı</th>
           <th>Başlangıç</th><th>Durum</th>
           <th class="!text-right">Harcama (₺)</th><th class="!text-right">Gösterim</th><th>Platform</th>
@@ -266,30 +291,45 @@ tailwind.config = {
     <div><h3 class="notehead"><i data-lucide="globe" class="w-3 h-3"></i>Kapsam</h3><p class="notebody">Türkiye AB dışında olduğu için API yalnızca siyasi ve sosyal konulu reklamları döndürür — 7 yıl geriye. Her tür reklam (<code class="ncode">ad_type=ALL</code>) sadece AB ve İngiltere'ye gösterilenler için açıktır.</p></div>
     <div><h3 class="notehead"><i data-lucide="ruler" class="w-3 h-3"></i>Rakamlar</h3><p class="notebody">Harcama ve gösterim kesin sayı değil aralıktır (<code class="ncode">lower_bound</code>–<code class="ncode">upper_bound</code>). Üst sınır açık uçlu kovalarda hiç gelmez; panel o durumda alt sınıra düşer.</p></div>
     <div><h3 class="notehead"><i data-lucide="shield-alert" class="w-3 h-3"></i>Beyan şartı</h3><p class="notebody">Bir reklamın kütüphanede görünmesi için reklamverenin onu siyasi olarak beyan etmiş olması gerekir. Beyansız yayınlanan reklam, yakalanana kadar buraya düşmez.</p></div>
-    <div><h3 class="notehead"><i data-lucide="info" class="w-3 h-3"></i>Bu sayfa</h3><p class="notebody" id="kaynaknot"></p><p class="notebody mt-1 font-mono text-[11px] text-faint dark:text-faintd">Panel sürümü: __BUILD__</p></div>
+    <div><h3 class="notehead"><i data-lucide="info" class="w-3 h-3"></i>Bu sayfa</h3><p class="notebody" id="kaynaknot"></p><p class="notebody mt-1 font-mono text-[12.5px] text-faint dark:text-faintd">Panel sürümü: __BUILD__</p></div>
   </footer>
 </div>
 </div>
+
+<dialog id="detay" aria-labelledby="detayAd">
+  <div class="flex flex-col h-full sm:h-auto sm:max-h-[calc(100dvh-48px)] bg-surface dark:bg-surfaced text-ink dark:text-inkd font-sans sm:rounded-xl sm:border border-rule dark:border-ruled shadow-2xl overflow-hidden">
+    <header class="flex items-start justify-between gap-3 px-4 sm:px-6 pt-4 pb-3 border-b border-rule dark:border-ruled" style="padding-top:max(16px,env(safe-area-inset-top))">
+      <div class="min-w-0">
+        <div id="detayGrup" class="text-[13px] font-medium text-faint dark:text-faintd"></div>
+        <h2 id="detayAd" tabindex="-1" autofocus class="outline-none m-0 flex items-center gap-2 text-[20px] sm:text-[24px] font-bold tracking-tight"></h2>
+      </div>
+      <button type="button" id="detayKapat" aria-label="Kapat" class="shrink-0 w-11 h-11 -mr-2 inline-flex items-center justify-center rounded-md text-muted dark:text-mutedd hover:bg-sunken dark:hover:bg-sunkend hover:text-ink dark:hover:text-inkd focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </header>
+    <div id="detayIc" class="flex-1 overflow-y-auto px-4 sm:px-6 py-4 flex flex-col gap-5" style="padding-bottom:max(20px,env(safe-area-inset-bottom))"></div>
+  </div>
+</dialog>
 
 <script>
 const D = __DATA__;
 
 const CLS = {
-  seg:"font-sans text-xs px-3 py-1 border-0 cursor-pointer transition-colors bg-surface dark:bg-surfaced text-muted dark:text-mutedd hover:text-ink dark:hover:text-inkd focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent",
+  seg:"font-sans text-[13.5px] px-4 py-2 sm:py-1.5 border-0 cursor-pointer transition-colors bg-surface dark:bg-surfaced text-muted dark:text-mutedd hover:text-ink dark:hover:text-inkd focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent",
   segOn:"!bg-ink dark:!bg-inkd !text-surface dark:!text-surfaced",
   segDiv:"border-l border-rule dark:border-ruled",
-  chip:"inline-flex items-center gap-2 font-sans text-[12.5px] pl-2.5 pr-3 py-1 rounded-full cursor-pointer transition-all bg-surface dark:bg-surfaced border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  chip:"shrink-0 whitespace-nowrap inline-flex items-center gap-2 font-sans text-[14px] pl-3 pr-3.5 py-2 sm:py-1.5 rounded-full cursor-pointer transition-all bg-surface dark:bg-surfaced border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
   chipOn:"border-ink dark:border-inkd shadow-sm",
   chipOff:"border-rulex dark:border-rulexd opacity-50 hover:opacity-80",
-  onay:"font-sans text-[12.5px] px-3 py-1.5 rounded-md cursor-pointer transition-colors border bg-surface dark:bg-surfaced border-rulex dark:border-rulexd text-muted dark:text-mutedd hover:text-ink dark:hover:text-inkd focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  onay:"shrink-0 whitespace-nowrap font-sans text-[14px] px-3.5 py-2 sm:py-1.5 rounded-md cursor-pointer transition-colors border bg-surface dark:bg-surfaced border-rulex dark:border-rulexd text-muted dark:text-mutedd hover:text-ink dark:hover:text-inkd focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
   onayOn:"!bg-ink dark:!bg-inkd !text-surface dark:!text-surfaced !border-ink dark:!border-inkd",
-  datein:"font-mono text-[13px] rounded-md px-2.5 py-1.5 bg-ground dark:bg-groundd border border-rulex dark:border-rulexd text-ink dark:text-inkd cursor-pointer hover:border-accent dark:hover:border-accentd transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
-  td:"py-2.5 pr-3 align-top border-b border-rule dark:border-ruled",
-  notehead:"m-0 mb-1 flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-label text-faint dark:text-faintd",
-  notebody:"m-0 text-[12.5px] text-muted dark:text-mutedd max-w-[60ch]",
-  ncode:"font-mono text-[11.5px] rounded px-1 py-px bg-sunken dark:bg-sunkend text-ink dark:text-inkd",
+  datein:"w-full sm:w-auto min-w-0 font-mono text-[15px] rounded-md px-3 py-2 bg-ground dark:bg-groundd border border-rulex dark:border-rulexd text-ink dark:text-inkd cursor-pointer hover:border-accent dark:hover:border-accentd transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
+  td:"py-3 pr-4 align-top border-b border-rule dark:border-ruled",
+  notehead:"m-0 mb-1 flex items-center gap-1.5 text-[13px] font-semibold text-faint dark:text-faintd",
+  notebody:"m-0 text-[14px] text-muted dark:text-mutedd max-w-[65ch] leading-relaxed",
+  ncode:"font-mono text-[13px] rounded px-1 py-px bg-sunken dark:bg-sunkend text-ink dark:text-inkd",
   kart:"group flex flex-col rounded-lg overflow-hidden border border-rule dark:border-ruled bg-ground dark:bg-groundd transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-  daha:"font-sans text-xs px-4 py-2 rounded-md cursor-pointer border bg-surface dark:bg-surfaced border-rulex dark:border-rulexd text-muted dark:text-mutedd hover:text-ink dark:hover:text-inkd transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  daha:"font-sans text-[13.5px] px-5 py-2.5 rounded-md cursor-pointer border bg-surface dark:bg-surfaced border-rulex dark:border-rulexd text-muted dark:text-mutedd hover:text-ink dark:hover:text-inkd transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
 };
 document.querySelectorAll(".segbtn").forEach((b,i) => b.className = CLS.seg + (i ? " " + CLS.segDiv : ""));
 document.querySelectorAll(".notehead").forEach(e => e.className = CLS.notehead);
@@ -417,7 +457,7 @@ const grafikler = {};
 function ortak(){
   const c = P();
   return {
-    chart:{ background:"transparent", fontFamily:'"IBM Plex Sans", sans-serif',
+    chart:{ background:"transparent", fontFamily:'"Inter", sans-serif',
       toolbar:{show:false}, animations:{enabled:true, speed:380}, parentHeightOffset:0 },
     theme:{ mode: koyuMu() ? "dark" : "light" },
     grid:{ borderColor:c.rule, strokeDashArray:0, padding:{left:4,right:8,top:0} },
@@ -459,8 +499,8 @@ function bosSerit(){
     ? BOS : BOS.filter(x => x.kategori === state.kategori);
   if (!liste.length) { kutu.innerHTML = ""; return; }
   kutu.innerHTML =
-    '<span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase ' +
-    'tracking-label text-faint dark:text-faintd mr-2 align-middle">' +
+    '<span class="inline-flex items-center gap-1.5 text-[13px] font-medium ' +
+    ' text-faint dark:text-faintd mr-2 align-middle">' +
     '<i data-lucide="circle-slash" class="w-3 h-3"></i>Reklamı yok</span>' +
     liste.map(x =>
       '<span class="inline-block mr-2.5 whitespace-nowrap">' + x.ad +
@@ -627,11 +667,11 @@ function tiles(rows){
     '<div class="px-3.5 py-3 sm:px-5 sm:py-4 border-l border-t [&:nth-child(-n+2)]:border-t-0 ' +
       '[&:nth-child(odd)]:border-l-0 xl:border-t-0 xl:[&:nth-child(odd)]:border-l ' +
       'xl:first:border-l-0 border-rule dark:border-ruled">' +
-      '<div class="flex items-center gap-1.5 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-label text-faint dark:text-faintd">' +
+      '<div class="flex items-center gap-1.5 text-[12.5px] sm:text-[13.5px] font-medium text-faint dark:text-faintd">' +
         '<i data-lucide="'+ikon+'" class="w-3 h-3 shrink-0"></i><span class="truncate">'+k+'</span></div>' +
       '<div class="mt-1 sm:mt-1.5 font-semibold tracking-tight tabnum ' +
-        (kucuk ? "text-[15px] sm:text-[19px]" : "text-[21px] sm:text-[27px]") + '">'+v+'</div>' +
-      '<div class="mt-0.5 text-[10.5px] sm:text-[12px] text-muted dark:text-mutedd">'+s+'</div></div>';
+        (kucuk ? "text-[17px] sm:text-[22px]" : "text-[24px] sm:text-[30px]") + '">'+v+'</div>' +
+      '<div class="mt-0.5 text-[12px] sm:text-[13.5px] text-muted dark:text-mutedd">'+s+'</div></div>';
   document.getElementById("tiles").innerHTML =
     kutu("layout-grid","Reklam", fmt(rows.length), sayfa + " sayfa · seçili aralıkta") +
     kutu("radio","Hâlâ yayında", fmt(yayinda),
@@ -693,14 +733,13 @@ function kisiSeritleri(rows, secili){
     '<div class="flex flex-col">' + satirlar.map(s =>
       '<div class="py-2.5 border-b border-rule dark:border-ruled last:border-b-0">' +
         '<div class="flex items-baseline justify-between gap-2 mb-1.5">' +
-          '<span class="flex items-center gap-1.5 min-w-0">' +
-            '<i class="block w-2.5 h-2.5 rounded-full shrink-0" style="background:' + renk(s.i) + '"></i>' +
-            '<span class="truncate text-[13px] font-medium">' + s.ad + '</span></span>' +
-          '<span class="font-mono text-[11px] tabnum text-muted dark:text-mutedd shrink-0">' +
+          isimDugme(s.i, '<i class="block w-2.5 h-2.5 rounded-full shrink-0" style="background:' + renk(s.i) + '"></i>' +
+            '<span class="truncate text-[15px]">' + kacis(s.ad) + '</span>') +
+          '<span class="font-mono text-[12.5px] tabnum text-muted dark:text-mutedd shrink-0">' +
             fmt(s.reklam) + ' reklam</span></div>' +
         serit(s) +
       '</div>').join("") + '</div>' +
-    '<div class="flex justify-between font-mono text-[10px] text-faint dark:text-faintd pt-2 ' +
+    '<div class="flex justify-between font-mono text-[11.5px] text-faint dark:text-faintd pt-2 ' +
       'border-t border-rule dark:border-ruled mt-1">' +
       '<span>' + uzun(state.bas) + '</span><span>' + uzun(state.son) + '</span></div>';
 }
@@ -739,7 +778,7 @@ function cizgi(rows){
 
   ciz1("#c-line", Object.assign(ortak(), {
     chart: Object.assign(ortak().chart, {
-      type:"area", height: dar() ? 230 : 320, stacked:false,
+      type:"area", height: dar() ? 260 : 380, stacked:false,
       // Aralık seçimi grafiğin altındaki kaydırıcı ve ‹ − + › düğmeleriyle
       // yapılıyor; grafiğin üstünde araç çubuğu göstermiyoruz.
       zoom:{ enabled:false },
@@ -755,9 +794,9 @@ function cizgi(rows){
       axisBorder:{show:false}, axisTicks:{show:false},
       crosshairs:{stroke:{color:c.faint, width:1}},
       labels:{ rotate:0, hideOverlappingLabels:true,
-        style:{colors:c.faint, fontSize: dar() ? "9.5px" : "11px", fontFamily:'"IBM Plex Mono", monospace'},
+        style:{colors:c.faint, fontSize: dar() ? "11px" : "12.5px", fontFamily:'"Inter", sans-serif'},
         formatter:v => genislik > 400 ? ayYil(String(v)) : gunAy(String(v)) } },
-    yaxis:{ labels:{ style:{colors:c.faint, fontSize:"11px", fontFamily:'"IBM Plex Mono", monospace'},
+    yaxis:{ labels:{ style:{colors:c.faint, fontSize:"12.5px", fontFamily:'"Inter", sans-serif'},
       formatter:v => Math.round(v) } },
     tooltip:{ shared:true, intersect:false, theme: koyuMu() ? "dark" : "light",
       x:{ formatter:v => uzun(String(v)) }, y:{ formatter:v => v + " reklam" } },
@@ -772,20 +811,21 @@ function harcama(rows){
     v: rows.filter(r => r.s === i).reduce((s,r) => s + orta(r.hl, r.hu), 0),
   })).sort((a,b) => a.v - b.v);
   ciz1("#c-spend", Object.assign(ortak(), {
-    chart: Object.assign(ortak().chart, {type:"bar", height: 50 + veri.length * (dar() ? 30 : 40)}),
+    chart: Object.assign(ortak().chart, {type:"bar", height: 50 + veri.length * (dar() ? 30 : 40),
+      events:{ dataPointSelection:(e,ctx,cfg) => detayAc(veri[cfg.dataPointIndex].i) }}),
     series:[{name:"Tahmini harcama", data: veri.map(v => Math.round(v.v))}],
     colors: veri.map(v => renk(v.i)),
     plotOptions:{bar:{horizontal:true, distributed:true, borderRadius:4,
       borderRadiusApplication:"end", barHeight:"58%"}},
     dataLabels:{ enabled: !dar(), textAnchor:"start", offsetX:8, formatter:v => kisa(v) + " ₺",
-      style:{fontSize:"11px", fontFamily:'"IBM Plex Mono", monospace', colors:[c.muted]},
+      style:{fontSize:"12.5px", fontFamily:'"Inter", sans-serif', colors:[c.muted]},
       background:{enabled:false}, dropShadow:{enabled:false} },
     legend:{show:false},
-    xaxis:{ categories: veri.map(v => v.ad), axisBorder:{show:false}, axisTicks:{show:false},
-      labels:{style:{colors:c.faint, fontSize:"11px", fontFamily:'"IBM Plex Mono", monospace'},
+    xaxis:{ tickAmount: dar() ? 3 : 6, categories: veri.map(v => v.ad), axisBorder:{show:false}, axisTicks:{show:false},
+      labels:{style:{colors:c.faint, fontSize:"12.5px", fontFamily:'"Inter", sans-serif'},
         formatter:v => kisa(v)} },
-    yaxis:{ labels:{style:{colors:c.ink, fontSize: dar() ? "10.5px" : "12px"},
-      maxWidth: dar() ? 104 : 150} },
+    yaxis:{ labels:{style:{colors:c.ink, fontSize: dar() ? "12px" : "13.5px"},
+      maxWidth: dar() ? 120 : 190} },
     tooltip:{ theme: koyuMu() ? "dark" : "light", y:{formatter:v => fmt(v) + " ₺ (tahmini)"} },
   }));
 }
@@ -795,22 +835,23 @@ function metrikCubuk(id, veri, opt){
   const c = P();
   const sirali = [...veri].sort((a,b) => (opt.tersSirala ? b.v - a.v : a.v - b.v));
   ciz1(id, Object.assign(ortak(), {
-    chart: Object.assign(ortak().chart, {type:"bar", height: 40 + sirali.length * (dar() ? 26 : 32)}),
+    chart: Object.assign(ortak().chart, {type:"bar", height: 40 + sirali.length * (dar() ? 26 : 32),
+      events:{ dataPointSelection:(e,ctx,cfg) => detayAc(sirali[cfg.dataPointIndex].i) }}),
     series:[{name: opt.ad, data: sirali.map(v => Number(v.v.toFixed(opt.ondalik || 0)))}],
     colors: sirali.map(v => renk(v.i)),
     plotOptions:{bar:{horizontal:true, distributed:true, borderRadius:3,
       borderRadiusApplication:"end", barHeight:"56%"}},
     dataLabels:{ enabled: !dar(), textAnchor:"start", offsetX:6,
       formatter:v => opt.etiket(v),
-      style:{fontSize:"10.5px", fontFamily:'"IBM Plex Mono", monospace', colors:[c.muted]},
+      style:{fontSize:"12px", fontFamily:'"Inter", sans-serif', colors:[c.muted]},
       background:{enabled:false}, dropShadow:{enabled:false} },
     legend:{show:false},
     grid:{ borderColor:c.rule, padding:{left:4, right: dar() ? 8 : 40, top:0} },
-    xaxis:{ categories: sirali.map(v => v.ad), axisBorder:{show:false}, axisTicks:{show:false},
-      labels:{style:{colors:c.faint, fontSize:"10.5px", fontFamily:'"IBM Plex Mono", monospace'},
+    xaxis:{ tickAmount: dar() ? 3 : 6, categories: sirali.map(v => v.ad), axisBorder:{show:false}, axisTicks:{show:false},
+      labels:{style:{colors:c.faint, fontSize:"12px", fontFamily:'"Inter", sans-serif'},
         formatter:v => opt.eksen ? opt.eksen(v) : kisa(v)} },
-    yaxis:{ labels:{style:{colors:c.ink, fontSize: dar() ? "10.5px" : "11.5px"},
-      maxWidth: dar() ? 104 : 120} },
+    yaxis:{ labels:{style:{colors:c.ink, fontSize: dar() ? "12px" : "13px"},
+      maxWidth: dar() ? 120 : 170} },
     tooltip:{ theme: koyuMu() ? "dark" : "light", y:{formatter:v => opt.ipucu(v)} },
   }));
 }
@@ -856,23 +897,24 @@ function durumGrafik(rows){
   const c = P();
   const veri = [...state.secili].map(i => {
     const alt = rows.filter(r => r.s === i);
-    return { ad:D.sayfalar[i], y:alt.filter(halaYayinda).length,
+    return { ad:D.sayfalar[i], i, y:alt.filter(halaYayinda).length,
              b:alt.filter(r => !halaYayinda(r)).length, t:alt.length };
   }).sort((a,b) => a.t - b.t);
   ciz1("#c-status", Object.assign(ortak(), {
-    chart: Object.assign(ortak().chart, {type:"bar", height: 60 + veri.length * (dar() ? 30 : 40), stacked:true}),
+    chart: Object.assign(ortak().chart, {type:"bar", height: 60 + veri.length * (dar() ? 30 : 40), stacked:true,
+      events:{ dataPointSelection:(e,ctx,cfg) => detayAc(veri[cfg.dataPointIndex].i) }}),
     series:[{name:"Yayında", data:veri.map(v => v.y)}, {name:"Bitmiş", data:veri.map(v => v.b)}],
     colors:[c.seri[0], c.seri[1]],
     plotOptions:{bar:{horizontal:true, borderRadius:4, borderRadiusApplication:"end", barHeight:"58%"}},
     dataLabels:{enabled: !dar(), formatter:v => v || "",
-      style:{fontSize:"11px", fontFamily:'"IBM Plex Mono", monospace', colors:["#ffffff"]},
+      style:{fontSize:"12.5px", fontFamily:'"Inter", sans-serif', colors:["#ffffff"]},
       dropShadow:{enabled:false}},
     legend:{position:"top", horizontalAlign:"left", offsetX:-12, offsetY:2,
-      markers:{width:12, height:3, radius:2}, labels:{colors:c.muted}, fontSize:"12px"},
-    xaxis:{ categories: veri.map(v => v.ad), axisBorder:{show:false}, axisTicks:{show:false},
-      labels:{style:{colors:c.faint, fontSize:"11px", fontFamily:'"IBM Plex Mono", monospace'}} },
-    yaxis:{ labels:{style:{colors:c.ink, fontSize: dar() ? "10.5px" : "12px"},
-      maxWidth: dar() ? 104 : 150} },
+      markers:{width:12, height:3, radius:2}, labels:{colors:c.muted}, fontSize:"13.5px"},
+    xaxis:{ tickAmount: dar() ? 3 : 6, categories: veri.map(v => v.ad), axisBorder:{show:false}, axisTicks:{show:false},
+      labels:{style:{colors:c.faint, fontSize:"12.5px", fontFamily:'"Inter", sans-serif'}} },
+    yaxis:{ labels:{style:{colors:c.ink, fontSize: dar() ? "12px" : "13.5px"},
+      maxWidth: dar() ? 120 : 190} },
     tooltip:{ theme: koyuMu() ? "dark" : "light", shared:true, intersect:false,
       y:{formatter:v => v + " reklam"} },
   }));
@@ -901,9 +943,9 @@ function platform(rows){
     colors: [c.seri[0], c.seri[2], c.seri[3], c.seri[4], c.seri[1]],
     stroke:{width:2, colors:[c.surface]},
     legend:{position:"bottom", horizontalAlign:"center", offsetY:2,
-      markers:{width:9, height:9, radius:3}, labels:{colors:c.muted}, fontSize:"12px"},
+      markers:{width:9, height:9, radius:3}, labels:{colors:c.muted}, fontSize:"13.5px"},
     plotOptions:{pie:{donut:{size:"62%", labels:{show:true,
-      name:{show:true, fontSize:"12px", color:c.muted, offsetY:-2},
+      name:{show:true, fontSize:"13.5px", color:c.muted, offsetY:-2},
       value:{show:true, fontSize:"20px", fontWeight:600, color:c.ink, offsetY:2, formatter:v => fmt(v)},
       total:{show:true, label:"Toplam", color:c.muted,
         formatter:w => fmt(w.globals.seriesTotals.reduce((a,b) => a + b, 0))}}}}},
@@ -955,7 +997,7 @@ function galeri(rows){
   const dugme = document.getElementById("dahaFazla");
 
   if (!gorselli.length){
-    kutu.innerHTML = '<p class="m-0 col-span-full py-6 text-center text-[12.5px] text-muted dark:text-mutedd">' +
+    kutu.innerHTML = '<p class="m-0 col-span-full py-6 text-center text-[14px] text-muted dark:text-mutedd">' +
       (rows.length
         ? "Bu aralıktaki " + fmt(rows.length) + " reklamın görseli indirilmemiş. " +
           "Terminalde: python3 gorsel.py --kisiler --adet 8"
@@ -976,13 +1018,13 @@ function galeri(rows){
       '<div class="flex flex-col gap-1.5 px-3 py-2.5 border-t border-rule dark:border-ruled">' +
         '<div class="flex items-center gap-2 min-w-0">' +
           '<i class="block w-2 h-2 rounded-full shrink-0" style="background:'+renk(r.s)+'"></i>' +
-          '<span class="truncate text-[12.5px] font-medium">'+kacis(D.sayfalar[r.s])+'</span></div>' +
-        '<div class="flex items-center justify-between gap-2 text-[11px]">' +
+          '<span class="truncate text-[14px] font-medium">'+kacis(D.sayfalar[r.s])+'</span></div>' +
+        '<div class="flex items-center justify-between gap-2 text-[12.5px]">' +
           '<span class="font-mono text-faint dark:text-faintd">'+trTarih(r.b)+'</span>' +
           '<span class="inline-flex items-center gap-1 whitespace-nowrap" style="color:'+(on?c.live:c.faint)+'">' +
             '<i class="block w-1.5 h-1.5 rounded-full" style="background:currentColor"></i>' +
             (on ? "Yayında" : "Bitmiş") + '</span></div>' +
-        '<div class="font-mono text-[11px] tabnum text-muted dark:text-mutedd">'+h+'</div>' +
+        '<div class="font-mono text-[12.5px] tabnum text-muted dark:text-mutedd">'+h+'</div>' +
       '</div></a>';
   }).join("");
 
@@ -1013,23 +1055,23 @@ function tablo(rows){
   const secili = rows.filter(r => state.durum === "Hepsi" ||
     (state.durum === "Yayında") === halaYayinda(r));
   const num = CLS.td + " text-right font-mono tabnum !pr-0";
-  const dim = CLS.td + " text-muted dark:text-mutedd max-w-[300px]";
+  const dim = CLS.td + " text-muted dark:text-mutedd max-w-[520px]";
   document.getElementById("tbody").innerHTML = secili.slice(0, LIMIT).map(r => {
     const h = r.hl == null ? "—" : (r.hu == null ? fmt(r.hl)+"+" : fmt(r.hl)+"–"+fmt(r.hu));
     const g = r.gl == null ? "—" : (r.gu == null ? fmt(r.gl)+"+" : fmt(r.gl)+"–"+fmt(r.gu));
     const on = halaYayinda(r);
     return '<tr class="hover:bg-sunken dark:hover:bg-sunkend transition-colors">' +
-      '<td class="'+CLS.td+'"><span class="inline-flex items-center gap-2 whitespace-nowrap font-medium">' +
+      '<td class="'+CLS.td+' whitespace-nowrap">' + isimDugme(r.s,
         '<i class="block w-2 h-2 rounded-full shrink-0" style="background:'+renk(r.s)+'"></i>' +
-        D.sayfalar[r.s] + '</span></td>' +
+        kacis(D.sayfalar[r.s])) + '</td>' +
       '<td class="'+dim+'">' + (r.t || "—") + '</td><td class="'+dim+'">' + (r.f || "—") + '</td>' +
-      '<td class="'+CLS.td+' font-mono text-[10.5px] text-faint dark:text-faintd whitespace-nowrap">' +
+      '<td class="'+CLS.td+' font-mono text-[12px] text-faint dark:text-faintd whitespace-nowrap">' +
         trTarih(r.b) + '</td>' +
-      '<td class="'+CLS.td+'"><span class="inline-flex items-center gap-1.5 text-[11.5px] whitespace-nowrap" style="color:'+(on ? c.live : c.faint)+'">' +
+      '<td class="'+CLS.td+'"><span class="inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap" style="color:'+(on ? c.live : c.faint)+'">' +
         '<i class="block w-1.5 h-1.5 rounded-full shrink-0" style="background:currentColor"></i>' +
         (on ? "Yayında" : "Bitti " + trTarih(r.e)) + '</span></td>' +
       '<td class="'+num+'">'+h+'</td><td class="'+num+'">'+g+'</td>' +
-      '<td class="'+CLS.td+' font-mono text-[10.5px] text-faint dark:text-faintd">' +
+      '<td class="'+CLS.td+' font-mono text-[12px] text-faint dark:text-faintd">' +
         r.p.map(p => p.slice(0,2).toUpperCase()).join(" · ") + '</td></tr>';
   }).join("") ||
   '<tr><td colspan="8" class="py-6 text-center text-muted dark:text-mutedd">Bu aralıkta reklam yok.</td></tr>';
@@ -1043,23 +1085,23 @@ function tablo(rows){
       'target="_blank" rel="noopener noreferrer" ' +
       'class="block rounded-lg border border-rule dark:border-ruled bg-ground dark:bg-groundd px-3 py-2.5">' +
       '<div class="flex items-center justify-between gap-2 mb-1.5">' +
-        '<span class="flex items-center gap-1.5 min-w-0 font-medium text-[12.5px]">' +
+        '<span class="flex items-center gap-1.5 min-w-0 font-medium text-[14px]">' +
           '<i class="block w-2 h-2 rounded-full shrink-0" style="background:'+renk(r.s)+'"></i>' +
           '<span class="truncate">'+D.sayfalar[r.s]+'</span></span>' +
-        '<span class="inline-flex items-center gap-1 text-[10.5px] whitespace-nowrap shrink-0" ' +
+        '<span class="inline-flex items-center gap-1 text-[12px] whitespace-nowrap shrink-0" ' +
           'style="color:'+(on ? c.live : c.faint)+'">' +
           '<i class="block w-1.5 h-1.5 rounded-full" style="background:currentColor"></i>' +
           (on ? "Yayında" : "Bitmiş") + '</span></div>' +
-      '<p class="m-0 mb-2 text-[12px] leading-snug text-muted dark:text-mutedd line-clamp-3">' +
+      '<p class="m-0 mb-2 text-[13.5px] leading-snug text-muted dark:text-mutedd line-clamp-3">' +
         (r.t || "—") + '</p>' +
-      '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] text-faint dark:text-faintd">' +
+      '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] text-faint dark:text-faintd">' +
         '<span>'+trTarih(r.b)+'</span>' +
         '<span class="tabnum">'+hh+' ₺</span>' +
         '<span class="tabnum">'+gg+' gösterim</span>' +
         '<span>'+r.p.map(x => x.slice(0,2).toUpperCase()).join("·")+'</span>' +
       '</div></a>';
   }).join("") ||
-  '<p class="m-0 py-5 text-center text-[12.5px] text-muted dark:text-mutedd">Bu aralıkta reklam yok.</p>';
+  '<p class="m-0 py-5 text-center text-[14px] text-muted dark:text-mutedd">Bu aralıkta reklam yok.</p>';
 
   document.getElementById("rowcount").textContent = secili.length > LIMIT
     ? fmt(secili.length) + " reklamdan en yeni " + LIMIT + " tanesi gösteriliyor"
@@ -1069,6 +1111,279 @@ function tablo(rows){
     b.setAttribute("aria-pressed", String(on));
     b.className = CLS.seg + (i ? " " + CLS.segDiv : "") + (on ? " " + CLS.segOn : "");
   });
+}
+
+/* ---- kişi kartı ---- */
+/* Bir sayfanın aylık harcaması, en çok gösterim alan reklamları ve aktif
+   olduğu dönemler. Kapsam: seçili aralık ya da tüm arşiv. */
+const detay = document.getElementById("detay"), detayIc = document.getElementById("detayIc");
+const kisiSec = document.getElementById("kisiSec");
+let detayKisi = null, detayKapsam = "aralik";
+const sonVeriGunu = D.cekim < D.son ? D.son : D.cekim;     // bitişsiz reklamı geleceğe yayma
+const ayAnahtar = s => s.slice(0,7);
+const ayEkle = (a, n) => { const y = +a.slice(0,4), m = +a.slice(5,7) - 1 + n;
+  return (y + Math.floor(m/12)) + "-" + String((m%12+12)%12 + 1).padStart(2,"0"); };
+
+kisiSec.innerHTML = '<option value="">Kişi kartı…</option>' +
+  D.sayfalar.map((ad,i) => [ad,i]).sort((a,b) => a[0].localeCompare(b[0], "tr"))
+    .map(([ad,i]) => '<option value="' + i + '">' + kacis(ad) + '</option>').join("");
+kisiSec.onchange = () => { if (kisiSec.value !== "") detayAc(+kisiSec.value); kisiSec.value = ""; };
+
+function detayAc(i){
+  detayKisi = i;
+  const tam = state.bas === D.ilk && state.son === D.son;
+  detayKapsam = tam ? "tumu" : "aralik";
+  detayCiz();
+  if (!detay.open) detay.showModal();
+  detayIc.scrollTop = 0;
+}
+function detayKapat(){ if (detay.open) detay.close(); }
+document.getElementById("detayKapat").onclick = detayKapat;
+detay.addEventListener("click", e => { if (e.target === detay) detayKapat(); });
+detay.addEventListener("close", () => {
+  if (grafikler["#d-aylik"]) { grafikler["#d-aylik"].destroy(); delete grafikler["#d-aylik"]; }
+  detayKisi = null;
+});
+detayIc.addEventListener("click", e => {
+  const b = e.target.closest("[data-kapsam]"); if (!b) return;
+  detayKapsam = b.dataset.kapsam; detayCiz();
+});
+
+/* Tablo, telefon şeritleri gibi yerlerdeki isim düğmeleri */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-detay]"); if (!b) return;
+  e.preventDefault(); detayAc(+b.dataset.detay);
+});
+const isimDugme = (i, ic) => '<button type="button" data-detay="' + i + '" ' +
+  'class="inline-flex items-center gap-2 min-w-0 text-left font-medium cursor-pointer ' +
+  'hover:underline underline-offset-2 decoration-1 focus-visible:outline focus-visible:outline-2 ' +
+  'focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm" ' +
+  'title="Kişi kartını aç">' + ic + '</button>';
+
+function detayCiz(){
+  const i = detayKisi; if (i == null) return;
+  const c = P();
+  const bas = detayKapsam === "tumu" ? D.ilk : state.bas;
+  const son = detayKapsam === "tumu" ? D.son : state.son;
+  const bitisV = r => (r.e || sonVeriGunu);
+  const rows = D.reklamlar.filter(r => r.s === i && r.b <= son && bitisV(r) >= bas)
+    .sort((a,b) => b.b < a.b ? -1 : 1);
+
+  document.getElementById("detayGrup").textContent = KAT_ADI[KAT[i]] || "";
+  document.getElementById("detayAd").innerHTML =
+    '<i class="block w-3 h-3 rounded-full shrink-0" style="background:' + renk(i) + '"></i>' +
+    '<span class="min-w-0 break-words">' + kacis(D.sayfalar[i]) + '</span>';
+
+  const kapsamDugme = (k, etiket) => {
+    const on = detayKapsam === k;
+    return '<button type="button" data-kapsam="' + k + '" aria-pressed="' + on + '" class="' +
+      CLS.seg + (k === "tumu" ? " " + CLS.segDiv : "") + (on ? " " + CLS.segOn : "") + '">' + etiket + '</button>';
+  };
+  const ust = '<div class="flex flex-wrap items-center justify-between gap-2">' +
+    '<div role="group" aria-label="Kapsam" class="inline-flex rounded-md overflow-hidden border border-rulex dark:border-rulexd">' +
+      kapsamDugme("aralik", "Seçili aralık") + kapsamDugme("tumu", "Tüm arşiv") + '</div>' +
+    '<span class="text-[13.5px] text-muted dark:text-mutedd tabnum">' + uzun(bas) + " – " + uzun(son) + '</span></div>';
+
+  if (!rows.length){
+    detayIc.innerHTML = ust + '<p class="m-0 py-10 text-center text-[15px] text-muted dark:text-mutedd">' +
+      'Bu aralıkta ' + kacis(D.sayfalar[i]) + ' sayfasının reklamı yok.' +
+      (detayKapsam === "aralik" ? ' “Tüm arşiv”e geçip bakabilirsin.' : '') + '</p>';
+    if (grafikler["#d-aylik"]) { grafikler["#d-aylik"].destroy(); delete grafikler["#d-aylik"]; }
+    lucide.createIcons(); return;
+  }
+
+  /* --- özet --- */
+  const hAlt = rows.reduce((t,r) => t + (r.hl || 0), 0);
+  const hUst = rows.reduce((t,r) => t + (r.hu != null ? r.hu : (r.hl || 0)), 0);
+  const gos = rows.reduce((t,r) => t + orta(r.gl, r.gu), 0);
+  const hOrta = rows.reduce((t,r) => t + orta(r.hl, r.hu), 0);
+  const yayinda = rows.filter(halaYayinda).length;
+  const ilkR = rows.reduce((m,r) => r.b < m ? r.b : m, rows[0].b);
+  const sonR = rows.reduce((m,r) => r.b > m ? r.b : m, rows[0].b);
+  const kutu = (k, v, alt) => '<div class="rounded-lg bg-ground dark:bg-groundd border border-rule dark:border-ruled px-3.5 py-3">' +
+    '<div class="text-[13px] font-medium text-faint dark:text-faintd">' + k + '</div>' +
+    '<div class="mt-1 text-[18px] sm:text-[22px] font-semibold tracking-tight tabnum">' + v + '</div>' +
+    '<div class="mt-0.5 text-[12.5px] text-muted dark:text-mutedd">' + alt + '</div></div>';
+  const ozet = '<div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">' +
+    kutu("Reklam", fmt(rows.length), yayinda ? fmt(yayinda) + " tanesi hâlâ yayında" : "hiçbiri yayında değil") +
+    kutu("Tahmini harcama", kisa(hAlt) + " – " + kisa(hUst) + " ₺", "alt ve üst sınır") +
+    kutu("Tahmini gösterim", kisa(gos), gos > 0 ? "bin gösterim " + (hOrta / gos * 1000).toFixed(1).replace(".", ",") + " ₺" : "—") +
+    kutu("İlk / son reklam", ilkR.slice(0,4) === sonR.slice(0,4) ? ilkR.slice(0,4) : ilkR.slice(0,4) + " – " + sonR.slice(0,4),
+         trTarih(ilkR) + " – " + trTarih(sonR)) +
+    '</div>';
+
+  /* --- aylık harcama: her reklamın harcaması yayın günlerine eşit bölünür --- */
+  const aylik = {};
+  rows.forEach(r => {
+    const a0 = r.b, a1 = bitisV(r);
+    const gunler = gunFark(a0, a1) + 1;
+    const pay = orta(r.hl, r.hu) / gunler;
+    const k0 = a0 < bas ? bas : a0, k1 = a1 > son ? son : a1;
+    let ay = ayAnahtar(k0);
+    while (ay <= ayAnahtar(k1)){
+      const ayBas = ay + "-01", ayBit = gunEkle(ayEkle(ay, 1) + "-01", -1);
+      const x0 = k0 > ayBas ? k0 : ayBas, x1 = k1 < ayBit ? k1 : ayBit;
+      if (x1 >= x0) aylik[ay] = (aylik[ay] || 0) + pay * (gunFark(x0, x1) + 1);
+      ay = ayEkle(ay, 1);
+    }
+  });
+  const aylar = Object.keys(aylik).sort();
+  const ayListe = [];
+  for (let a = aylar[0]; a <= aylar[aylar.length - 1]; a = ayEkle(a, 1)) ayListe.push(a);
+  const zirveAy = ayListe.reduce((m,a) => (aylik[a] || 0) > (aylik[m] || 0) ? a : m, ayListe[0]);
+
+  /* --- aktif dönemler: 7 günden kısa aralar birleşir --- */
+  const araliklar = rows.map(r => ({b: r.b < bas ? bas : r.b, e: bitisV(r) > son ? son : bitisV(r), r}))
+    .sort((a,b) => a.b < b.b ? -1 : 1);
+  const donemler = [];
+  araliklar.forEach(x => {
+    const d = donemler[donemler.length - 1];
+    if (d && x.b <= gunEkle(d.e, 7)) { if (x.e > d.e) d.e = x.e; d.n++; d.h += orta(x.r.hl, x.r.hu); }
+    else donemler.push({b:x.b, e:x.e, n:1, h:orta(x.r.hl, x.r.hu)});
+  });
+  const kapsamGun = Math.max(1, gunFark(bas, son));
+  const seritSvg = '<svg viewBox="0 0 1000 24" preserveAspectRatio="none" class="w-full h-6 block rounded" ' +
+    'style="background:' + c.sunken + '" aria-hidden="true">' +
+    donemler.map(d => {
+      const x = gunFark(bas, d.b) / kapsamGun * 1000;
+      const w = Math.max(3, (gunFark(d.b, d.e) + 1) / kapsamGun * 1000);
+      return '<rect x="' + x.toFixed(1) + '" y="3" width="' + w.toFixed(1) + '" height="18" rx="2" fill="' + renk(i) + '"/>';
+    }).join("") + '</svg>';
+  const DONEM_MAX = 8;
+  const sonDonemler = [...donemler].reverse();
+  const donemSatir = d => '<li class="flex items-baseline justify-between gap-3 py-2 border-b border-rule dark:border-ruled last:border-b-0">' +
+    '<span class="text-[14.5px] tabnum">' + uzun(d.b) + (d.e !== d.b ? " – " + uzun(d.e) : "") +
+      '<span class="text-faint dark:text-faintd"> · ' + fmt(gunFark(d.b, d.e) + 1) + ' gün</span></span>' +
+    '<span class="shrink-0 text-[13.5px] tabnum text-muted dark:text-mutedd">' + fmt(d.n) + ' reklam · ~' + kisa(d.h) + ' ₺</span></li>';
+  const toplamAktif = donemler.reduce((t,d) => t + gunFark(d.b, d.e) + 1, 0);
+
+  /* --- en çok gösterim alan reklamlar --- */
+  const enIyi = [...rows].sort((a,b) => orta(b.gl, b.gu) - orta(a.gl, a.gu)).slice(0, 5);
+  const aralik = (l, u, ek) => l == null ? "—" : (u == null ? fmt(l) + "+" : fmt(l) + "–" + fmt(u)) + ek;
+  const reklamKart = (r, n) => '<a href="https://www.facebook.com/ads/library/?id=' + kacis(r.id) + '" ' +
+    'target="_blank" rel="noopener noreferrer" title="Reklam Kütüphanesi\'nde aç" ' +
+    'class="flex gap-3 rounded-lg border border-rule dark:border-ruled bg-ground dark:bg-groundd p-2.5 sm:p-3 hover:shadow-md transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">' +
+    (r.g ? '<img src="' + r.g + '" alt="" loading="lazy" class="w-16 h-16 sm:w-20 sm:h-20 rounded-md object-cover shrink-0 bg-surface dark:bg-surfaced">'
+         : '<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-md shrink-0 flex items-center justify-center text-[18px] font-semibold tabnum text-faint dark:text-faintd bg-sunken dark:bg-sunkend">' + n + '</div>') +
+    '<div class="min-w-0 flex-1">' +
+      '<p class="m-0 text-[14px] leading-snug line-clamp-3">' + kacis(r.t || "Metin yok") + '</p>' +
+      '<div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[12.5px] tabnum text-muted dark:text-mutedd">' +
+        '<span class="font-semibold text-ink dark:text-inkd">' + aralik(r.gl, r.gu, " gösterim") + '</span>' +
+        '<span>' + aralik(r.hl, r.hu, " ₺") + '</span>' +
+        '<span>' + trTarih(r.b) + (r.e ? " – " + trTarih(r.e) : "") + '</span></div></div></a>';
+
+  /* --- finansman beyanı --- */
+  const beyan = {};
+  rows.forEach(r => { const f = (r.f || "Beyan yok").trim(); beyan[f] = (beyan[f] || 0) + 1; });
+  const beyanlar = Object.entries(beyan).sort((a,b) => b[1] - a[1]).slice(0, 6);
+
+  const baslik = (ikon, t, not) => '<div><h3 class="m-0 flex items-center gap-2 text-[16px] sm:text-[17px] font-semibold tracking-tight">' +
+    '<i data-lucide="' + ikon + '" class="w-4 h-4 text-faint dark:text-faintd"></i>' + t + '</h3>' +
+    (not ? '<p class="mt-0.5 mb-0 text-[13.5px] text-muted dark:text-mutedd">' + not + '</p>' : '') + '</div>';
+
+  detayIc.innerHTML = ust + ozet +
+    '<section class="flex flex-col gap-1">' +
+      baslik("wallet", "Aylık tahmini harcama",
+        "Her reklamın harcaması yayında kaldığı günlere eşit bölündü. En yoğun ay: " +
+        ayYil(zirveAy + "-01") + " (~" + kisa(aylik[zirveAy] || 0) + " ₺).") +
+      '<div id="d-aylik" class="-ml-1"></div></section>' +
+    '<section class="flex flex-col gap-2">' +
+      baslik("calendar-range", "Aktif olduğu dönemler",
+        fmt(donemler.length) + " dönem, toplam " + fmt(toplamAktif) + " gün yayında. Aralarında 7 günden az boşluk olan reklamlar tek dönem sayıldı.") +
+      seritSvg +
+      '<div class="flex justify-between text-[12px] tabnum text-faint dark:text-faintd"><span>' + uzun(bas) + '</span><span>' + uzun(son) + '</span></div>' +
+      '<ul class="m-0 p-0 list-none">' + sonDonemler.slice(0, DONEM_MAX).map(donemSatir).join("") + '</ul>' +
+      (sonDonemler.length > DONEM_MAX ? '<p class="m-0 text-[13px] text-faint dark:text-faintd">+' +
+        fmt(sonDonemler.length - DONEM_MAX) + ' eski dönem daha (şeritte hepsi görünüyor)</p>' : '') +
+    '</section>' +
+    '<section class="flex flex-col gap-2.5">' +
+      baslik("eye", "En çok gösterim alan reklamlar", "Gösterim aralığının orta noktasına göre sıralı. Karta tıkla, Reklam Kütüphanesi'nde açılsın.") +
+      '<div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">' + enIyi.map((r,k) => reklamKart(r, k + 1)).join("") + '</div>' +
+    '</section>' +
+    '<section class="flex flex-col gap-2">' +
+      baslik("receipt-text", "Finansman beyanı", "Reklamlarda kimin ödediği yazıyor.") +
+      '<ul class="m-0 p-0 list-none">' + beyanlar.map(([f,n]) =>
+        '<li class="flex items-baseline justify-between gap-3 py-1.5 border-b border-rule dark:border-ruled last:border-b-0">' +
+        '<span class="min-w-0 text-[14.5px] break-words">' + kacis(f) + '</span>' +
+        '<span class="shrink-0 text-[13.5px] tabnum text-muted dark:text-mutedd">' + fmt(n) + ' reklam</span></li>').join("") +
+      '</ul></section>';
+
+  ciz1("#d-aylik", Object.assign(ortak(), {
+    chart: Object.assign(ortak().chart, {type:"bar", height: dar() ? 220 : 260}),
+    series:[{name:"Tahmini harcama", data: ayListe.map(a => Math.round(aylik[a] || 0))}],
+    colors:[renk(i)],
+    plotOptions:{bar:{borderRadius:3, borderRadiusApplication:"end",
+      columnWidth: ayListe.length > 36 ? "90%" : ayListe.length > 12 ? "70%" : "50%"}},
+    xaxis:{ categories: ayListe.map(a => a + "-01"), tickAmount: Math.min(ayListe.length - 1 || 1, dar() ? 3 : 8),
+      axisBorder:{show:false}, axisTicks:{show:false},
+      labels:{ rotate:0, hideOverlappingLabels:true, formatter:v => v ? ayYil(String(v)) : "",
+        style:{colors:c.faint, fontSize:"12px", fontFamily:'"Inter", sans-serif'} } },
+    yaxis:{ labels:{ formatter:v => kisa(v), style:{colors:c.faint, fontSize:"12px", fontFamily:'"Inter", sans-serif'} } },
+    tooltip:{ theme: koyuMu() ? "dark" : "light", x:{formatter:(v,o) => ayYil(ayListe[o.dataPointIndex] + "-01")},
+      y:{formatter:v => "~" + fmt(v) + " ₺"} },
+  }));
+  lucide.createIcons();
+}
+
+/* ---- kişiler: her sayfa için kart açan kutu ---- */
+let kisiTumu = false;     // telefonda ilk 6 kişi, düğmeyle hepsi
+document.getElementById("kisiDaha").onclick = () => { kisiTumu = true; kisiler(filtreli()); lucide.createIcons(); };
+function kisiler(rows){
+  const c = P();
+  const KOVA = 24;
+  const gun = Math.max(1, gunFark(state.bas, state.son));
+  const sinir = [];
+  for (let k = 0; k <= KOVA; k++) sinir.push(gunEkle(state.bas, Math.round(gun * k / KOVA)));
+  const liste = [...state.secili].map(i => {
+    const alt = rows.filter(r => r.s === i);
+    const seri = [];
+    for (let k = 0; k < KOVA; k++) seri.push(alt.filter(r => r.b <= sinir[k+1] && bitis(r) >= sinir[k]).length);
+    return { i, alt, seri, h: alt.reduce((t,r) => t + orta(r.hl, r.hu), 0),
+             y: alt.filter(halaYayinda).length };
+  }).filter(x => x.alt.length).sort((a,b) => b.h - a.h);
+
+  const bos = state.secili.size - liste.length;
+  document.getElementById("kisilerNot").textContent = liste.length
+    ? "Kutuya tıkla, kişinin aylık harcaması, aktif dönemleri ve en çok görülen reklamları açılsın. " +
+      "Harcamaya göre sıralı" + (bos ? " · " + bos + " kişinin bu aralıkta reklamı yok" : "") + "."
+    : "Bu aralıkta reklam yok.";
+
+  const spark = x => {
+    const zirve = Math.max(1, ...x.seri), G = 6, A = 2, Y = 22, W = KOVA * (G + A);
+    return '<svg viewBox="0 0 ' + W + ' ' + Y + '" preserveAspectRatio="none" class="w-full h-[22px] block" aria-hidden="true">' +
+      x.seri.map((v,k) => {
+        const yuk = v ? Math.max(3, v / zirve * Y) : 1.5;
+        return '<rect x="' + k*(G+A) + '" y="' + (Y - yuk).toFixed(1) + '" width="' + G + '" height="' + yuk.toFixed(1) +
+          '" rx="1.5" fill="' + (v ? renk(x.i) : c.rule) + '"/>';
+      }).join("") + '</svg>';
+  };
+
+  const TEL_MAX = 6;
+  const kes = dar() && !kisiTumu && liste.length > TEL_MAX;
+  const daha = document.getElementById("kisiDaha");
+  daha.className = kes ? CLS.daha + " self-center" : "hidden";
+  daha.textContent = kes ? "Tüm kişileri göster (" + (liste.length - TEL_MAX) + " kişi daha)" : "";
+  document.getElementById("kisiler").innerHTML = (kes ? liste.slice(0, TEL_MAX) : liste).map(x =>
+    '<button type="button" data-detay="' + x.i + '" title="' + kacis(D.sayfalar[x.i]) + ' — kişi kartını aç" ' +
+      'class="group text-left flex flex-col gap-2 rounded-lg border border-rule dark:border-ruled bg-ground dark:bg-groundd ' +
+      'px-3.5 py-3 cursor-pointer transition-all hover:border-ink dark:hover:border-inkd hover:shadow-md ' +
+      'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">' +
+      '<span class="flex items-center gap-2 min-w-0 w-full">' +
+        '<i class="block w-2.5 h-2.5 rounded-full shrink-0" style="background:' + renk(x.i) + '"></i>' +
+        '<span class="truncate text-[15px] font-semibold flex-1">' + kacis(D.sayfalar[x.i]) + '</span>' +
+        '<i data-lucide="chevron-right" class="w-4 h-4 shrink-0 text-faint dark:text-faintd transition-transform group-hover:translate-x-0.5"></i>' +
+      '</span>' +
+      '<span class="flex items-baseline justify-between gap-2 w-full tabnum">' +
+        '<span class="text-[18px] font-semibold tracking-tight">~' + kisa(x.h) + ' ₺</span>' +
+        '<span class="text-[13px] text-muted dark:text-mutedd">' + fmt(x.alt.length) + ' reklam</span>' +
+      '</span>' +
+      spark(x) +
+      '<span class="flex items-center justify-between gap-2 w-full text-[12.5px] text-faint dark:text-faintd">' +
+        '<span>' + (KAT_ADI[KAT[x.i]] || "") + '</span>' +
+        (x.y ? '<span class="inline-flex items-center gap-1" style="color:' + c.live + '"><i class="block w-1.5 h-1.5 rounded-full" style="background:currentColor"></i>' + x.y + ' yayında</span>'
+             : '<span>Kartı aç</span>') +
+      '</span>' +
+    '</button>').join("");
 }
 
 /* ---- çiz ---- */
@@ -1102,8 +1417,9 @@ function ciz(){
     "en çok harcayan " + D.sayfalar.length + " sayfa. Arşivin tamamı: " +
     uzun(D.ilk) + " – " + uzun(D.son) + ".";
 
-  tiles(rows); cizgi(rows); harcama(rows); durumGrafik(rows); platform(rows);
+  tiles(rows); kisiler(rows); cizgi(rows); harcama(rows); durumGrafik(rows); platform(rows);
   karsilastirma(rows); galeriFiltre(rows); galeri(rows); tablo(rows);
+  if (detay.open) detayCiz();
   lucide.createIcons();
 }
 ciz();
